@@ -1,0 +1,42 @@
+{% extends "base_dashboard.html" %}
+
+{% block page_title %}
+Inventory Logs
+{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h3>{{ shop.name }} — Inventory Logs</h3>
+
+    {% if logs %}
+        <table style="width:100%; border-collapse:collapse; margin-top:12px;">
+            <thead>
+                <tr style="text-align:left; border-bottom:1px solid #e5e7eb;">
+                    <th>Product</th>
+                    <th>Action</th>
+                    <th>Before</th>
+                    <th>After</th>
+                    <th>By</th>
+                    <th>Date</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for log in logs %}
+                <tr style="border-bottom:1px solid #f1f5f9;">
+                    <td>{{ log.product.name }}</td>
+                    <td>{{ log.get_action_display }}</td>
+                    <td>{{ log.quantity_before }}</td>
+                    <td><strong>{{ log.quantity_after }}</strong></td>
+                    <td>{{ log.performed_by.username|default:"System" }}</td>
+                    <td>{{ log.created_at|date:"Y-m-d H:i" }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p style="color:#6b7280; margin-top:10px;">
+            No inventory activity logged yet.
+        </p>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,104 @@
+{% extends "base_dashboard.html" %}
+
+{% block content %}
+
+<h2 style="margin-bottom:10px;">Inventory</h2>
+
+<!-- ADD PRODUCT -->
+<div style="margin-bottom:20px; padding:15px; border:1px solid #e5e7eb; border-radius:6px;">
+    <h3>➕ Add New Product</h3>
+
+    <form method="post" action="{% url 'inventory_add_product' %}">
+        {% csrf_token %}
+
+        <input type="text" name="name" placeholder="Product name" required>
+        <input type="number" step="0.01" name="price" placeholder="Price" required>
+        <input type="number" name="quantity" placeholder="Initial stock" min="0" required>
+
+        <select name="shop_id" required>
+            {% for product in products %}
+                {% if forloop.first %}
+                    <option value="{{ product.shop.id }}">
+                        {{ product.shop.name }}
+                    </option>
+                {% endif %}
+            {% endfor %}
+        </select>
+
+        <button type="submit">Add Product</button>
+    </form>
+</div>
+
+<!-- SEARCH -->
+<form method="get" style="margin-bottom:15px;">
+    <input type="text" name="q" value="{{ query }}" placeholder="Search product…">
+    <button type="submit">Search</button>
+</form>
+
+<!-- INVENTORY TABLE -->
+<table border="1" cellpadding="8" cellspacing="0" width="100%">
+    <thead>
+        <tr>
+            <th>Product</th>
+            <th>Shop</th>
+            <th>Price</th>
+            <th>Stock</th>
+            <th>Adjust Stock</th>
+            <th>Change Price</th>
+            <th>Deactivate</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for product in products %}
+            <tr>
+                <td><strong>{{ product.name }}</strong></td>
+                <td>{{ product.shop.name }}</td>
+
+                <!-- CURRENT PRICE -->
+                <td>${{ product.price }}</td>
+
+                <!-- STOCK -->
+                <td><strong>{{ product.stock_quantity }}</strong></td>
+
+                <!-- ADJUST STOCK -->
+                <td>
+                    <form method="post" action="{% url 'inventory_adjust_stock' product.id %}">
+                        {% csrf_token %}
+                        <input type="number" name="adjustment" placeholder="+ / -" style="width:60px;" required>
+                        <button type="submit">Update</button>
+                    </form>
+                </td>
+
+                <!-- UPDATE PRICE -->
+                <td>
+                    <form method="post" action="{% url 'inventory_update_price' product.id %}">
+                        {% csrf_token %}
+                        <input type="number" step="0.01" name="price" placeholder="New price" style="width:80px;" required>
+                        <button type="submit">Save</button>
+                    </form>
+                </td>
+
+                <!-- DEACTIVATE -->
+                <td>
+                    {% if product.is_active %}
+                        <form method="post" action="{% url 'inventory_deactivate_product' product.id %}">
+                            {% csrf_token %}
+                            <button type="submit" onclick="return confirm('Deactivate this product?')">
+                                ❌
+                            </button>
+                        </form>
+                    {% else %}
+                        <span style="color:#9ca3af;">Inactive</span>
+                    {% endif %}
+                </td>
+            </tr>
+        {% empty %}
+            <tr>
+                <td colspan="7">No products found.</td>
+            </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}

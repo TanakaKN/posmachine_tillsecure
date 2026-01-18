@@ -1,0 +1,64 @@
+{% extends "base_dashboard.html" %}
+
+{% block title %}Platform Overview | TillSecure{% endblock %}
+
+{% block page_title %}
+Platform Overview
+{% endblock %}
+
+{% block content %}
+
+<div style="display:grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap:20px; margin-bottom:25px;">
+    <div class="card">
+        <h4>Total Shops</h4>
+        <p style="font-size:24px; font-weight:600;">{{ total_shops }}</p>
+    </div>
+
+    <div class="card">
+        <h4>Total Users</h4>
+        <p style="font-size:24px; font-weight:600;">{{ total_users }}</p>
+    </div>
+
+    <div class="card">
+        <h4>Total Transactions</h4>
+        <p style="font-size:24px; font-weight:600;">{{ total_transactions }}</p>
+    </div>
+
+    <div class="card">
+        <h4>Today’s Revenue</h4>
+        <p style="font-size:24px; font-weight:600;">${{ today_revenue }}</p>
+    </div>
+</div>
+
+<div class="card">
+    <h3>Recent Transactions</h3>
+
+    {% if recent_transactions %}
+        <table style="width:100%; border-collapse:collapse; margin-top:10px;">
+            <thead>
+                <tr style="text-align:left; border-bottom:1px solid #e5e7eb;">
+                    <th>ID</th>
+                    <th>Shop</th>
+                    <th>Teller</th>
+                    <th>Total</th>
+                    <th>Date</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for txn in recent_transactions %}
+                    <tr style="border-bottom:1px solid #f1f5f9;">
+                        <td>#{{ txn.id }}</td>
+                        <td>{{ txn.shop.name }}</td>
+                        <td>{{ txn.teller.username }}</td>
+                        <td>${{ txn.total_amount }}</td>
+                        <td>{{ txn.created_at|date:"M d, Y H:i" }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>No transactions yet.</p>
+    {% endif %}
+</div>
+
+{% endblock %}

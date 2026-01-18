@@ -1,0 +1,78 @@
+{% extends "base_dashboard.html" %}
+
+{% block content %}
+
+<h2>Transaction #{{ transaction.id }}</h2>
+
+<p>
+    <strong>Shop:</strong> {{ transaction.shop.name }}<br>
+    <strong>Teller:</strong> {{ transaction.teller.username }}<br>
+    <strong>Date:</strong> {{ transaction.created_at|date:"Y-m-d H:i" }}<br>
+    <strong>Total Amount:</strong>
+    <span style="color:#16a34a; font-weight:bold;">
+        ${{ transaction.total_amount }}
+    </span>
+</p>
+
+<hr>
+
+<h3>Items</h3>
+
+<table
+    border="1"
+    cellpadding="8"
+    cellspacing="0"
+    width="100%"
+>
+    <thead style="background:#f3f4f6;">
+        <tr>
+            <th align="left">Product</th>
+            <th align="center">Quantity</th>
+            <th align="right">Unit Price</th>
+            <th align="right">Line Total</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for item in transaction.items.all %}
+            <tr>
+                <td>{{ item.product.name }}</td>
+
+                <td align="center">
+                    {{ item.quantity }}
+                </td>
+
+                <td align="right">
+                    ${{ item.price_at_sale }}
+                </td>
+
+                <td align="right">
+                    ${{ item.line_total }}
+                </td>
+            </tr>
+        {% empty %}
+            <tr>
+                <td colspan="4" align="center">
+                    No items found for this transaction.
+                </td>
+            </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<br>
+
+<a
+    href="{% url 'sales_today_by_shop' transaction.shop.id %}"
+    style="
+        padding:8px 12px;
+        background:#374151;
+        color:white;
+        text-decoration:none;
+        border-radius:4px;
+    "
+>
+    ← Back to Sales
+</a>
+
+{% endblock %}

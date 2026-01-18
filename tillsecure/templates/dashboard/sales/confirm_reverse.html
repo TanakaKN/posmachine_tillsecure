@@ -1,0 +1,107 @@
+{% extends "base_dashboard.html" %}
+
+{% block content %}
+
+<h2 style="color:#dc2626;">
+    ⚠️ Confirm Transaction Reversal
+</h2>
+
+<p>
+    You are about to <strong>reverse</strong> the following transaction.
+    This action will:
+</p>
+
+<ul>
+    <li>✔ Restore stock quantities</li>
+    <li>✔ Reduce teller sales totals</li>
+    <li>✔ Reduce shop sales totals</li>
+    <li>✔ Log the stock reversal</li>
+</ul>
+
+<p style="color:#b91c1c; font-weight:bold;">
+    This action CANNOT be undone.
+</p>
+
+<hr>
+
+<h3>Transaction Details</h3>
+
+<table cellpadding="8" cellspacing="0">
+    <tr>
+        <td><strong>Transaction ID:</strong></td>
+        <td>#{{ transaction.id }}</td>
+    </tr>
+    <tr>
+        <td><strong>Shop:</strong></td>
+        <td>{{ transaction.shop.name }}</td>
+    </tr>
+    <tr>
+        <td><strong>Teller:</strong></td>
+        <td>{{ transaction.teller.username }}</td>
+    </tr>
+    <tr>
+        <td><strong>Total Amount:</strong></td>
+        <td>${{ transaction.total_amount }}</td>
+    </tr>
+    <tr>
+        <td><strong>Time:</strong></td>
+        <td>{{ transaction.created_at }}</td>
+    </tr>
+</table>
+
+<hr>
+
+<h3>Items</h3>
+
+<table border="1" cellpadding="8" cellspacing="0" width="100%">
+    <thead style="background:#f3f4f6;">
+        <tr>
+            <th>Product</th>
+            <th align="center">Qty</th>
+            <th align="right">Price</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for item in transaction.items.all %}
+            <tr>
+                <td>{{ item.product.name }}</td>
+                <td align="center">{{ item.quantity }}</td>
+                <td align="right">${{ item.price_at_sale }}</td>
+            </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<hr>
+
+<form method="post" action="{% url 'reverse_transaction' transaction.id %}">
+    {% csrf_token %}
+
+    <button
+        type="submit"
+        style="
+            padding:10px 16px;
+            background:#dc2626;
+            color:white;
+            border:none;
+            border-radius:6px;
+            cursor:pointer;
+        "
+    >
+        🔁 Yes, Reverse Transaction
+    </button>
+
+    <a
+        href="{% url 'sales_today_by_shop' transaction.shop.id %}"
+        style="
+            margin-left:15px;
+            color:#2563eb;
+            text-decoration:none;
+        "
+    >
+        Cancel
+    </a>
+</form>
+
+{% endblock %}

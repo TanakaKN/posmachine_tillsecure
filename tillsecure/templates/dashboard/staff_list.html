@@ -1,0 +1,150 @@
+{% extends "base_dashboard.html" %}
+
+{% block content %}
+
+<h2 style="margin-bottom:10px;">
+    Staff — {{ shop.name }}
+</h2>
+
+<!-- ========================= -->
+<!-- CREATE STAFF BUTTON -->
+<!-- ========================= -->
+<div style="margin-bottom:20px;">
+    <a
+        href="{% url 'staff_create' %}"
+        style="
+            display:inline-block;
+            padding:8px 14px;
+            background:#2563eb;
+            color:white;
+            border-radius:6px;
+            text-decoration:none;
+            font-weight:600;
+        "
+    >
+        ➕ Add Staff Member
+    </a>
+</div>
+
+<!-- ========================= -->
+<!-- NEW STAFF CREDENTIALS -->
+<!-- ========================= -->
+{% if created_credentials %}
+    <div
+        style="
+            background:#0f172a;
+            color:#f8fafc;
+            padding:15px;
+            border-radius:8px;
+            margin-bottom:25px;
+            border:2px solid #22c55e;
+        "
+    >
+        <h3 style="margin-top:0; color:#22c55e;">
+            ✅ Staff Account Created
+        </h3>
+
+        <p style="margin-bottom:8px;">
+            <strong>Username:</strong>
+            <span style="color:#38bdf8;">
+                {{ created_credentials.username }}
+            </span>
+        </p>
+
+        <p style="margin-bottom:8px;">
+            <strong>Password:</strong>
+            <span
+                style="
+                    background:#020617;
+                    padding:4px 8px;
+                    border-radius:4px;
+                    font-family:monospace;
+                    color:#facc15;
+                "
+            >
+                {{ created_credentials.password }}
+            </span>
+        </p>
+
+        <p style="margin-bottom:0;">
+            <strong>Role:</strong>
+            <span style="color:#a5b4fc;">
+                {{ created_credentials.role }}
+            </span>
+        </p>
+
+        <p style="margin-top:10px; color:#f87171;">
+            ⚠️ Save these credentials now. They will not be shown again.
+        </p>
+    </div>
+{% endif %}
+
+<!-- ========================= -->
+<!-- STAFF TABLE -->
+<!-- ========================= -->
+<table
+    width="100%"
+    cellpadding="8"
+    cellspacing="0"
+    border="1"
+>
+    <thead style="background:#f1f5f9;">
+        <tr>
+            <th align="left">Username</th>
+            <th align="left">Role</th>
+            <th align="center">Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for member in staff %}
+            <tr>
+                <td>
+                    <strong>{{ member.user.username }}</strong>
+                </td>
+
+                <td>
+                    {{ member.user.profile.get_role_display }}
+                </td>
+
+                <td align="center">
+                    {% if member.user != shop.owner and member.user != request.user %}
+                        <form
+                            method="post"
+                            action="{% url 'staff_delete' member.id %}"
+                            style="display:inline;"
+                        >
+                            {% csrf_token %}
+                            <button
+                                type="submit"
+                                onclick="return confirm('Delete this user permanently?')"
+                                style="
+                                    background:#dc2626;
+                                    color:white;
+                                    border:none;
+                                    padding:6px 10px;
+                                    border-radius:4px;
+                                    cursor:pointer;
+                                "
+                            >
+                                🗑 Delete
+                            </button>
+                        </form>
+                    {% else %}
+                        <span style="color:#64748b;">
+                            Protected
+                        </span>
+                    {% endif %}
+                </td>
+            </tr>
+        {% empty %}
+            <tr>
+                <td colspan="3" align="center">
+                    No staff members found.
+                </td>
+            </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}

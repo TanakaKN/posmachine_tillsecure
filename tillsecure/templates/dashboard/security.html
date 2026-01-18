@@ -1,0 +1,54 @@
+{% extends "base_dashboard.html" %}
+
+{% block title %}Security | TillSecure{% endblock %}
+
+{% block page_title %}
+Security Verification
+{% endblock %}
+
+{% block content %}
+
+<div style="display:grid; gap:15px;">
+    {% for txn in transactions %}
+        <div class="card">
+            <strong>Transaction #{{ txn.id }}</strong>
+            <p style="font-size:13px; color:#6b7280;">
+                {{ txn.shop.name }} | {{ txn.teller.username }}
+            </p>
+
+            <ul style="margin-top:10px; padding-left:18px;">
+                {% for item in txn.items.all %}
+                    <li>{{ item.product.name }} × {{ item.quantity }}</li>
+                {% endfor %}
+            </ul>
+
+            <p><strong>Total:</strong> ${{ txn.total_amount }}</p>
+
+            {% if txn.verification %}
+                <p style="margin-top:10px;">
+                    Status:
+                    <strong style="
+                        color:{% if txn.verification.status == 'VERIFIED' %}green{% else %}red{% endif %}
+                    ">
+                        {{ txn.verification.status }}
+                    </strong>
+                </p>
+            {% else %}
+                <form method="post" style="margin-top:10px;">
+                    {% csrf_token %}
+                    <input type="hidden" name="transaction_id" value="{{ txn.id }}">
+
+                    <button name="status" value="VERIFIED" style="margin-right:8px;">
+                        Mark Verified
+                    </button>
+
+                    <button name="status" value="FLAGGED">
+                        Flag Issue
+                    </button>
+                </form>
+            {% endif %}
+        </div>
+    {% endfor %}
+</div>
+
+{% endblock %}

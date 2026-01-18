@@ -1,0 +1,98 @@
+{% extends "base_dashboard.html" %}
+
+{% block title %}POS | TillSecure{% endblock %}
+
+{% block page_title %}
+Point of Sale
+{% endblock %}
+
+{% block content %}
+
+<div style="display:grid; grid-template-columns: 2fr 1fr; gap:20px;">
+
+    <!-- PRODUCTS -->
+    <div class="card">
+        <h3>Products</h3>
+
+        <div style="
+            display:grid;
+            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            gap:15px;
+            margin-top:15px;
+        ">
+            {% for product in products %}
+                <form method="post">
+                    {% csrf_token %}
+                    <input type="hidden" name="product_id" value="{{ product.id }}">
+                    <button name="add_product" style="
+                        width:100%;
+                        border:1px solid #e5e7eb;
+                        border-radius:8px;
+                        padding:12px;
+                        background:white;
+                        cursor:pointer;
+                    ">
+                        <strong>{{ product.name }}</strong>
+                        <p style="font-size:13px; color:#6b7280;">
+                            ${{ product.price }}
+                        </p>
+                    </button>
+                </form>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- CART -->
+    <div class="card">
+        <h3>Current Sale</h3>
+
+        {% if cart %}
+            {% for pid, item in cart.items %}
+                <div style="margin-bottom:10px;">
+                    <strong>{{ item.name }}</strong><br>
+                    <small>${{ item.price }} × {{ item.qty }}</small>
+
+                    <div style="margin-top:5px;">
+                        <form method="post" style="display:inline;">
+                            {% csrf_token %}
+                            <input type="hidden" name="product_id" value="{{ pid }}">
+                            <input type="hidden" name="action" value="dec">
+                            <button name="update_qty">−</button>
+                        </form>
+
+                        <form method="post" style="display:inline;">
+                            {% csrf_token %}
+                            <input type="hidden" name="product_id" value="{{ pid }}">
+                            <input type="hidden" name="action" value="inc">
+                            <button name="update_qty">+</button>
+                        </form>
+                    </div>
+                </div>
+            {% endfor %}
+
+            <hr>
+            <p><strong>Total:</strong> ${{ total }}</p>
+
+            <form method="post">
+                {% csrf_token %}
+                <button name="complete_sale" style="
+                    width:100%;
+                    padding:10px;
+                    background:#0f172a;
+                    color:white;
+                    border:none;
+                    border-radius:8px;
+                    font-size:15px;
+                ">
+                    Complete Sale
+                </button>
+            </form>
+
+        {% else %}
+            <p style="color:#6b7280;">No items added.</p>
+        {% endif %}
+    </div>
+
+</div>
+
+{% endblock %}

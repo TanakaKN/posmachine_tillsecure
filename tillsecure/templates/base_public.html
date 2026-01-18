@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}TillSecure{% endblock %}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #0f172a, #1e293b);
+            color: #e5e7eb;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .public-container {
+            width: 100%;
+            max-width: 520px;
+            padding: 32px;
+            background: rgba(15, 23, 42, 0.85);
+            border-radius: 14px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.35);
+        }
+
+        .app-title {
+            font-size: 28px;
+            font-weight: 600;
+            text-align: center;
+            margin-bottom: 10px;
+            color: #f8fafc;
+        }
+
+        .subtitle {
+            text-align: center;
+            font-size: 14px;
+            color: #cbd5f5;
+            margin-bottom: 24px;
+        }
+
+        .card {
+            background: #020617;
+            border: 1px solid #1e293b;
+            border-radius: 12px;
+            padding: 20px;
+        }
+
+        a {
+            color: #93c5fd;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 10px 14px;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #334155;
+            background: #020617;
+            color: #e5e7eb;
+            margin-top: 6px;
+        }
+
+        label {
+            font-size: 13px;
+            color: #cbd5f5;
+        }
+    </style>
+
+    {% block extra_head %}{% endblock %}
+</head>
+<body>
+
+    <div class="public-container">
+        <div class="app-title">TillSecure</div>
+        <div class="subtitle">Secure POS accountability & verification</div>
+
+        {% block content %}{% endblock %}
+    </div>
+
+</body>
+</html>

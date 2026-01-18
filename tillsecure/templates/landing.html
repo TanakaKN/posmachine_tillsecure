@@ -1,0 +1,23 @@
+{% extends "base_public.html" %}
+
+{% block title %}Welcome | TillSecure{% endblock %}
+
+{% block content %}
+<div class="card">
+    <ul style="margin:0; padding-left:18px; line-height:1.7;">
+        <li><strong>Prevent losses</strong> through real-time transaction visibility</li>
+        <li><strong>Separate roles clearly</strong> — Teller, Security, Owner, Platform</li>
+        <li><strong>Verify every sale</strong> before goods leave the premises</li>
+    </ul>
+
+    <div style="margin-top:24px; display:flex; gap:12px; justify-content:center;">
+        <a href="{% url 'login' %}">
+            <button>Login</button>
+        </a>
+
+        <a href="{% url 'register_shop' %}">
+            <button style="background:#16a34a;">Create New Shop</button>
+        </a>
+    </div>
+</div>
+{% endblock %}

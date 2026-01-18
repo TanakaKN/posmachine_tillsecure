@@ -1,0 +1,39 @@
+{% extends "base_dashboard.html" %}
+
+{% block title %}My Shops | TillSecure{% endblock %}
+
+{% block page_title %}
+My Shops
+{% endblock %}
+
+{% block content %}
+
+{% if shops %}
+    <div style="display:grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap:20px;">
+        {% for shop in shops %}
+            <div class="card">
+                <h3>{{ shop.name }}</h3>
+
+                <p>
+                    Status:
+                    {% if shop.is_active %}
+                        <strong style="color:green;">Active</strong>
+                    {% else %}
+                        <strong style="color:red;">Inactive</strong>
+                    {% endif %}
+                </p>
+
+                <p style="font-size:13px; color:#6b7280;">
+                    Created {{ shop.created_at|date:"M d, Y" }}
+                </p>
+            </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="card">
+        <h3>No shops yet</h3>
+        <p>You do not own any shops yet.</p>
+    </div>
+{% endif %}
+
+{% endblock %}

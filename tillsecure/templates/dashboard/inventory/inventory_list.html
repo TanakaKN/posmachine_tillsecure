@@ -1,0 +1,45 @@
+{% extends "base_dashboard.html" %}
+
+{% block page_title %}
+Inventory
+{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h3>Inventory</h3>
+
+    <!-- Search -->
+    <form method="get" style="margin:12px 0;">
+        <input
+            type="text"
+            name="q"
+            value="{{ query }}"
+            placeholder="Search product..."
+            style="padding:8px; width:240px;"
+        >
+        <button type="submit">Search</button>
+    </form>
+
+    {% if products %}
+        <table style="width:100%; border-collapse:collapse;">
+            <tr style="border-bottom:1px solid #e5e7eb;">
+                <th align="left">Product</th>
+                <th align="left">Price</th>
+                <th align="left">Stock</th>
+            </tr>
+
+            {% for product in products %}
+            <tr style="border-bottom:1px solid #f1f5f9;">
+                <td>{{ product.name }}</td>
+                <td>${{ product.price }}</td>
+                <td>
+                    <strong>{{ product.stock_quantity }}</strong>
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+    {% else %}
+        <p style="color:#6b7280;">No products found.</p>
+    {% endif %}
+</div>
+{% endblock %}

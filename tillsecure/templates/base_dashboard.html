@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Dashboard | TillSecure{% endblock %}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #0f172a;
+            color: #e5e7eb;
+        }
+
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 220px;
+            background: #020617;
+            padding: 20px;
+        }
+
+        .content {
+            flex: 1;
+            padding: 24px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .shop-name {
+            font-size: 14px;
+            color: #cbd5f5;
+        }
+
+        .card {
+            background: #020617;
+            border: 1px solid #1e293b;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 16px;
+        }
+
+        a {
+            color: #93c5fd;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+<div class="layout">
+
+    <div class="sidebar">
+        {% include sidebar_template %}
+    </div>
+
+    <div class="content">
+
+        <!-- TOP BAR -->
+        <div class="topbar">
+            <h2>{% block page_title %}Dashboard{% endblock %}</h2>
+
+            {% if request.user.owned_shops.all %}
+                <div class="shop-name">
+                    Logged into:
+                    <strong>
+                        {{ request.user.owned_shops.first.name }}
+                    </strong>
+                </div>
+            {% endif %}
+        </div>
+
+        {% block content %}{% endblock %}
+
+    </div>
+
+</div>
+
+</body>
+</html>

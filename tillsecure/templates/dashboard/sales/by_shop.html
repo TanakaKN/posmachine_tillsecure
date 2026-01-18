@@ -1,0 +1,110 @@
+{% extends "base_dashboard.html" %}
+
+{% block content %}
+
+<h2>Today's Sales — {{ shop.name }}</h2>
+
+{% if teller_groups %}
+    {% for group in teller_groups %}
+
+        <div style="margin-bottom:30px;">
+
+            <h3>
+                Teller: {{ group.teller.username }} —
+                <span style="color:#16a34a;">
+                    ${{ group.total }}
+                </span>
+            </h3>
+
+            <table
+                border="1"
+                cellpadding="8"
+                cellspacing="0"
+                width="100%"
+                style="margin-top:8px;"
+            >
+                <thead style="background:#f3f4f6;">
+                    <tr>
+                        <th align="left">Transaction ID</th>
+                        <th align="right">Amount</th>
+                        <th align="center">Time</th>
+                        <th align="center">Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for txn in group.transactions %}
+                        <tr>
+                            <td>#{{ txn.id }}</td>
+
+                            <td align="right">
+                                ${{ txn.total_amount }}
+                            </td>
+
+                            <td align="center">
+                                {{ txn.created_at|date:"H:i" }}
+                            </td>
+
+                            <td align="center" style="white-space:nowrap;">
+
+                                <!-- VIEW TRANSACTION -->
+                                <a
+                                    href="{% url 'transaction_detail' txn.id %}"
+                                    style="
+                                        padding:6px 10px;
+                                        background:#2563eb;
+                                        color:white;
+                                        text-decoration:none;
+                                        border-radius:4px;
+                                        margin-right:6px;
+                                        display:inline-block;
+                                    "
+                                >
+                                    View
+                                </a>
+
+                                <!-- REVERSE TRANSACTION -->
+                                <form
+                                    method="post"
+                                    action="{% url 'reverse_transaction' txn.id %}"
+                                    style="display:inline;"
+                                    onsubmit="return confirm(
+                                        'Reverse this transaction?\n\nThis will:\n• Restore stock\n• Remove sales figures\n• Permanently delete the transaction\n\nThis action cannot be undone.'
+                                    );"
+                                >
+                                    {% csrf_token %}
+                                    <button
+                                        type="submit"
+                                        style="
+                                            padding:6px 10px;
+                                            background:#dc2626;
+                                            color:white;
+                                            border:none;
+                                            border-radius:4px;
+                                            cursor:pointer;
+                                        "
+                                    >
+                                        Reverse
+                                    </button>
+                                </form>
+
+                            </td>
+                        </tr>
+                    {% empty %}
+                        <tr>
+                            <td colspan="4" align="center">
+                                No transactions for this teller.
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+        </div>
+
+    {% endfor %}
+{% else %}
+    <p>No sales recorded today.</p>
+{% endif %}
+
+{% endblock %}

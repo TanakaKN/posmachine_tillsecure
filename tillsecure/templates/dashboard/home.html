@@ -1,0 +1,17 @@
+{% extends "base_dashboard.html" %}
+
+{% block title %}Dashboard | TillSecure{% endblock %}
+
+{% block page_title %}
+{{ message|default:"Welcome" }}
+{% endblock %}
+
+{% block content %}
+    <div class="card">
+        <h3>Hello, {{ request.user.username }}</h3>
+
+        <p>
+            {{ message|default:"This is your dashboard. Role-specific tools will appear here." }}
+        </p>
+    </div>
+{% endblock %}
